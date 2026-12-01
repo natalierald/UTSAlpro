@@ -50,3 +50,14 @@ Program UTS dikembangkan menggunakan pendekatan pemrograman prosedural. Proses i
 
 **Rencana Perbaikan UAS:**
 Mengembangkan program menggunakan konsep Object-Oriented Programming (OOP), yaitu membuat parent class Kendaraan dan child class SepedaMotor serta Mobil. Atribut dan method dikelompokkan ke dalam class, sedangkan inheritance digunakan untuk membedakan perilaku perhitungan setiap jenis kendaraan.
+
+### 5. Ditemukan Kesalahan pada Perhitungan Rekapitulasi Pendapatan
+Pada proses pemeriksaan program UTS, ditemukan ketidaksesuaian pada pencatatan pendapatan sepeda motor dan mobil. Salah satu kesalahan yang tercatat adalah pendapatan motor dan mobil pada Modul B kemungkinan telah memasukkan denda ke dalam pendapatan, sementara denda juga dicatat secara terpisah pada variabel totalDenda. Selain itu, hasil revisi mencatat bahwa nilai pendapatan mobil yang ditampilkan pada main.cpp adalah Rp57.000, bukan Rp7.000
+
+**Dampak:**
+- Pendapatan berdasarkan jenis kendaraan dapat menampilkan nilai yang tidak sesuai
+- Denda berpotensi terhitung dua kali dalam total pendapatan
+- Hasil rekapitulasi dapat berbeda dari perhitungan yang seharusnya
+
+**Rencana Perbaikan UAS:**
+Memisahkan pencatatan biaya parkir dan denda agar tidak terjadi penghitungan ganda. Selain itu, perhitungan rekapitulasi akan dilakukan berdasarkan data transaksi kendaraan yang tersimpan dalam array of objects dan diperiksa kembali melalui pengujian
