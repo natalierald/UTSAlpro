@@ -7,28 +7,35 @@ Namun, evaluasi menunjukkan masih adanya keterbatasan pada struktur program dan 
 
 ## 3.2 Lima Kekurangan Program UTS
 
-### 1. Belum Menerapkan Object-Oriented Programming (OOP)
-Program UTS masih menggunakan pendekatan pemrograman prosedural. Data kendaraan dan proses perhitungan dikelola menggunakan variabel serta instruksi yang disusun secara berurutan.
-
-Program belum menerapkan konsep `class`, `object`, `constructor`, `encapsulation`, dan `inheritance`.
+### 1. Data Kendaraan Belum Disimpan sebagai Kumpulan Data
+Pada program UTS, data kendaraan diproses melalui input berulang dan hasilnya langsung digunakan untuk perhitungan serta rekapitulasi. Program belum menggunakan struktur penyimpanan berupa array of objects untuk menyimpan setiap transaksi kendaraan.
 
 **Dampak:**
-- Data dan proses kendaraan belum dikelompokkan dalam suatu class.
-- Perbedaan perilaku perhitungan motor dan mobil belum direpresentasikan melalui child class.
-- Struktur program belum menggunakan pendekatan berbasis objek.
+- Data setiap kendaraan tidak dikelola sebagai kumpulan object
+- Petugas belum dapat melihat kembali seluruh transaksi sebagai daftar data kendaraan
+- Pengelolaan data individual menjadi terbatas
 
 **Rencana Perbaikan UAS:**
+Menggunakan array of objects untuk menyimpan data setiap kendaraan selama program berjalan. Dengan demikian, setiap transaksi dapat ditampilkan dan dikelola kembali
 
-Mengembangkan program menggunakan konsep OOP dengan membuat parent class `Kendaraan` serta child class `SepedaMotor` dan `Mobil`. Dengan struktur tersebut, data dan proses setiap kendaraan dapat dikelola berdasarkan class masing-masing.
-
-### 2. Belum Menggunakan Array of Objects
-Pada program UTS, data kendaraan diproses secara berulang dan hasil perhitungannya diteruskan ke variabel rekapitulasi. Namun, program belum menggunakan array of objects untuk menyimpan kumpulan data kendaraan sebagai objek yang dapat dikelola kembali.
+### 2. Belum Tersedia Fitur Pencarian Kendaraan
+Program UTS belum menyediakan fitur khusus untuk mencari transaksi berdasarkan nomor kendaraan. Proses program lebih berfokus pada menerima input, menghitung biaya, dan menghasilkan rekapitulasi.
 
 **Dampak:**
-- Data setiap kendaraan belum tersimpan sebagai kumpulan object.
-- Petugas belum dapat mengelola seluruh transaksi melalui struktur data array of objects.
-- Pengolahan kembali data kendaraan secara individual menjadi terbatas.
+- Petugas tidak dapat mencari transaksi kendaraan tertentu secara langsung
+- Pemeriksaan kembali data kendaraan menjadi kurang praktis
+- Petugas perlu melihat hasil transaksi yang telah diproses tanpa fasilitas pencarian khusus.
 
 **Rencana Perbaikan UAS:**
+Menambahkan fitur pencarian kendaraan berdasarkan nomor kendaraan dengan menggunakan metode linear search pada array of objects.
 
-Menggunakan array of objects untuk menyimpan beberapa data kendaraan selama program berjalan. Setiap object akan menyimpan informasi kendaraan dan hasil perhitungannya sehingga data dapat ditampilkan, dicari, dan diubah.
+### 3. Belum Tersedia Fitur Perubahan Data Transaksi
+Program UTS belum memiliki fitur untuk mengubah data transaksi kendaraan yang telah dimasukkan. Apabila terdapat kesalahan pada data yang sudah diproses, program belum menyediakan fasilitas khusus untuk memperbarui data tersebut.
+
+**Dampak:**
+- Kesalahan data kendaraan tidak dapat diperbaiki melalui fitur perubahan transaksi
+- Petugas perlu melakukan proses input kembali apabila terdapat data yang perlu dikoreksi
+- Pengelolaan transaksi menjadi kurang fleksibel.
+
+**Rencana Perbaikan UAS:**
+Menambahkan fitur ubah data yang memungkinkan petugas memperbarui durasi parkir atau status kehilangan tiket. Setelah perubahan dilakukan, biaya parkir dan total pembayaran akan dihitung kembali.
