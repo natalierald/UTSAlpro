@@ -56,11 +56,9 @@ Class ParkirManager berfungsi sebagai class pengelola yang mengatur data kendara
 Class ParkirManager bekerja bersama class Kendaraan, SepedaMotor, dan Mobil agar seluruh transaksi dapat dikelola dalam satu aplikasi
 
 ## 5.2 Perhitungan Biaya Parkir
-
 Perhitungan biaya parkir pada Versi 2.0 tetap menggunakan aturan tarif dari proyek UTS. Perbedaannya terletak pada penerapan perhitungan melalui class dan object berdasarkan jenis kendaraan
 
 ### 5.2.1 Pembulatan Durasi Parkir
-
 Durasi parkir yang dimasukkan oleh pengguna dibulatkan ke atas menjadi bilangan bulat dengan ketentuan:
 
 1. Durasi kurang dari satu jam tetap dihitung satu jam.
@@ -72,13 +70,11 @@ Durasi parkir yang dimasukkan oleh pengguna dibulatkan ke atas menjadi bilangan 
 - Jam setelah lima jam dikenakan tambahan Rp500 per jam.
 
 Rumus perhitungan:
-
 - Jika durasi = 1 jam, biaya = Rp2.000
 - Jika durasi 2–5 jam, biaya = Rp2.000 + (durasi - 1) × Rp1.000
 - Jika durasi lebih dari 5 jam, biaya = Rp6.000 + (durasi - 5) × Rp500
 
 ### 5.2.3 Perhitungan Biaya Mobil
-
 Biaya mobil dihitung berdasarkan tiga ketentuan tarif:
 
 - Jam pertama dikenakan Rp5.000
@@ -86,13 +82,11 @@ Biaya mobil dihitung berdasarkan tiga ketentuan tarif:
 - Jam setelah lima jam dikenakan tambahan Rp1.000 per jam.
 
 Rumus perhitungan:
-
 - Jika durasi = 1 jam, biaya = Rp5.000
 - Jika durasi 2–5 jam, biaya = Rp5.000 + (durasi - 1) × Rp2.000
 - Jika durasi lebih dari 5 jam, biaya = Rp13.000 + (durasi - 5) × Rp1.000
 
 ### 5.2.4 Perhitungan Denda dan Total Pembayaran
-
 Apabila tiket hilang, pengguna akan dikenakan denda sesuai jenis kendaraan dengan aturan sebagai berikut :
 
 | Jenis Kendaraan | Denda Tiket Hilang |
@@ -101,4 +95,17 @@ Apabila tiket hilang, pengguna akan dikenakan denda sesuai jenis kendaraan denga
 | Mobil | Rp50,000 |
 
 **Rumus:** Total Pembayaran = Biaya Parkir + Denda
+
+## 5.3 Penerapan Encapsulation
+Encapsulation merupakan konsep OOP yang digunakan untuk melindungi data di dalam class agar tidak dapat diakses atau diubah secara langsung dari luar class tanpa melalui mekanisme yang sesuai. Penerapannya menggunakan access modifier sebagai berikut:
+
+1. **Private**
+
+   Digunakan untuk melindungi atribut kendaraan, seperti nomor kendaraan, durasi parkir, status kehilangan tiket, status transaksi, dan biaya parkir.
+
+2. **Public**
+
+   Digunakan untuk menyediakan method yang dapat dipanggil dari luar class, seperti constructor, method perhitungan, method penampilan data, dan method perubahan data.
+
+Melalui penerapan encapsulation, perubahan data kendaraan dilakukan melalui constructor, setter, atau method yang sesuai. Hal ini membantu menjaga agar data yang disimpan tetap sesuai dengan ketentuan program
 
