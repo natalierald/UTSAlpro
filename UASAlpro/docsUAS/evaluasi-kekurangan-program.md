@@ -39,3 +39,14 @@ Program UTS belum memiliki fitur untuk mengubah data transaksi kendaraan yang te
 
 **Rencana Perbaikan UAS:**
 Menambahkan fitur ubah data yang memungkinkan petugas memperbarui durasi parkir atau status kehilangan tiket. Setelah perubahan dilakukan, biaya parkir dan total pembayaran akan dihitung kembali.
+
+### 4. Struktur Program Masih Menggunakan Pendekatan Prosedural
+Program UTS dikembangkan menggunakan pendekatan pemrograman prosedural. Proses input, validasi, perhitungan tarif, denda, dan rekapitulasi disusun berdasarkan urutan instruksi serta penggunaan variabel. Program belum menerapkan class, object, constructor, encapsulation, dan inheritance
+
+**Dampak:**
+- Data dan proses belum dikelompokkan berdasarkan objek kendaraan
+- Pengembangan fitur baru dapat membuat struktur program semakin panjang
+- Perbedaan perhitungan antara sepeda motor dan mobil belum dikelola melalui struktur inheritance
+
+**Rencana Perbaikan UAS:**
+Mengembangkan program menggunakan konsep Object-Oriented Programming (OOP), yaitu membuat parent class Kendaraan dan child class SepedaMotor serta Mobil. Atribut dan method dikelompokkan ke dalam class, sedangkan inheritance digunakan untuk membedakan perilaku perhitungan setiap jenis kendaraan.
