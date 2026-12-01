@@ -10,11 +10,11 @@ Melalui struktur yang lebih terorganisasi, sistem versi terbaru ini memperluas f
 ## 2.2 Ketentuan Pengelolaan Transaksi Versi 2.0
 Selain mempertahankan proses perhitungan pada proyek UTS, program UAS memiliki pengembangan sebagai berikut:
 
-1. Program dapat menyimpan data beberapa kendaraan dalam satu aplikasi menggunakan *array of objects*.
-2. Petugas dapat menambahkan transaksi kendaraan baru dengan memilih jenis kendaraan.
-3. Program menghitung biaya parkir dan total pembayaran berdasarkan jenis kendaraan.
-4. Petugas dapat mencari data kendaraan berdasarkan nomor kendaraan.
-5. Petugas dapat mengubah durasi parkir atau status kehilangan tiket.
-6. Program dapat menghitung ulang biaya dan total pembayaran setelah data diubah.
-7. Program dapat menampilkan seluruh transaksi kendaraan beserta jumlah sepeda motor dan mobil.
-8. Program dapat menghitung total denda, total pendapatan, serta menentukan transaksi dengan biaya parkir tertinggi.
+1. Program dapat menyimpan data beberapa kendaraan dalam satu aplikasi menggunakan *array of objects*
+2. Petugas dapat menambahkan transaksi kendaraan baru dengan memilih jenis kendaraan
+3. Program menghitung biaya parkir dan total pembayaran berdasarkan jenis kendaraan
+4. Petugas dapat mencari data kendaraan berdasarkan nomor kendaraan
+5. Petugas dapat mengubah durasi parkir atau status kehilangan tiket
+6. Program dapat menghitung ulang biaya dan total pembayaran setelah data diubah
+7. Program dapat menampilkan seluruh transaksi kendaraan beserta jumlah sepeda motor dan mobil
+8. Program dapat menghitung total denda, total pendapatan, serta menentukan transaksi dengan biaya parkir tertinggi
