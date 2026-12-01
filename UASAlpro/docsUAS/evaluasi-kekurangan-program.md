@@ -20,3 +20,15 @@ Program belum menerapkan konsep `class`, `object`, `constructor`, `encapsulation
 **Rencana Perbaikan UAS:**
 
 Mengembangkan program menggunakan konsep OOP dengan membuat parent class `Kendaraan` serta child class `SepedaMotor` dan `Mobil`. Dengan struktur tersebut, data dan proses setiap kendaraan dapat dikelola berdasarkan class masing-masing.
+
+### 2. Belum Menggunakan Array of Objects
+Pada program UTS, data kendaraan diproses secara berulang dan hasil perhitungannya diteruskan ke variabel rekapitulasi. Namun, program belum menggunakan array of objects untuk menyimpan kumpulan data kendaraan sebagai objek yang dapat dikelola kembali.
+
+**Dampak:**
+- Data setiap kendaraan belum tersimpan sebagai kumpulan object.
+- Petugas belum dapat mengelola seluruh transaksi melalui struktur data array of objects.
+- Pengolahan kembali data kendaraan secara individual menjadi terbatas.
+
+**Rencana Perbaikan UAS:**
+
+Menggunakan array of objects untuk menyimpan beberapa data kendaraan selama program berjalan. Setiap object akan menyimpan informasi kendaraan dan hasil perhitungannya sehingga data dapat ditampilkan, dicari, dan diubah.
