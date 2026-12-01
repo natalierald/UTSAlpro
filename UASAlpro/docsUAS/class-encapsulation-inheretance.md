@@ -100,12 +100,18 @@ Apabila tiket hilang, pengguna akan dikenakan denda sesuai jenis kendaraan denga
 Encapsulation merupakan konsep OOP yang digunakan untuk melindungi data di dalam class agar tidak dapat diakses atau diubah secara langsung dari luar class tanpa melalui mekanisme yang sesuai. Penerapannya menggunakan access modifier sebagai berikut:
 
 1. **Private**
-
    Digunakan untuk melindungi atribut kendaraan, seperti nomor kendaraan, durasi parkir, status kehilangan tiket, status transaksi, dan biaya parkir.
 
 2. **Public**
-
    Digunakan untuk menyediakan method yang dapat dipanggil dari luar class, seperti constructor, method perhitungan, method penampilan data, dan method perubahan data.
 
 Melalui penerapan encapsulation, perubahan data kendaraan dilakukan melalui constructor, setter, atau method yang sesuai. Hal ini membantu menjaga agar data yang disimpan tetap sesuai dengan ketentuan program
+
+## 5.4 Penerapan Inheritance
+Inheritance merupakan konsep OOP yang memungkinkan suatu class mewarisi atribut dan method dari class lain.
+
+Dalam program ini, inheritance diterapkan dengan menjadikan Kendaraan sebagai parent class, sedangkan sepedaMotor dan Mobil sebagai child class.
+
+Hubungan inheritance dapat digambarkan sebagai berikut:
+![Class Diagram](./image.png)
 
