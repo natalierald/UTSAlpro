@@ -55,3 +55,50 @@ Class ParkirManager berfungsi sebagai class pengelola yang mengatur data kendara
 
 Class ParkirManager bekerja bersama class Kendaraan, SepedaMotor, dan Mobil agar seluruh transaksi dapat dikelola dalam satu aplikasi
 
+## 5.2 Perhitungan Biaya Parkir
+
+Perhitungan biaya parkir pada Versi 2.0 tetap menggunakan aturan tarif dari proyek UTS. Perbedaannya terletak pada penerapan perhitungan melalui class dan object berdasarkan jenis kendaraan
+
+### 5.2.1 Pembulatan Durasi Parkir
+
+Durasi parkir yang dimasukkan oleh pengguna dibulatkan ke atas menjadi bilangan bulat dengan ketentuan:
+
+1. Durasi kurang dari satu jam tetap dihitung satu jam.
+2. Durasi dengan angka pecahan dibulatkan ke atas.
+3. Durasi yang telah dibulatkan digunakan sebagai dasar perhitungan biaya parkir
+
+### 5.2.2 Perhitungan Biaya Sepeda Motor
+
+- Jam setelah lima jam dikenakan tambahan Rp500 per jam.
+
+Rumus perhitungan:
+
+- Jika durasi = 1 jam, biaya = Rp2.000
+- Jika durasi 2–5 jam, biaya = Rp2.000 + (durasi - 1) × Rp1.000
+- Jika durasi lebih dari 5 jam, biaya = Rp6.000 + (durasi - 5) × Rp500
+
+### 5.2.3 Perhitungan Biaya Mobil
+
+Biaya mobil dihitung berdasarkan tiga ketentuan tarif:
+
+- Jam pertama dikenakan Rp5.000
+- Jam kedua sampai kelima dikenakan tambahan Rp2.000 per jam
+- Jam setelah lima jam dikenakan tambahan Rp1.000 per jam.
+
+Rumus perhitungan:
+
+- Jika durasi = 1 jam, biaya = Rp5.000
+- Jika durasi 2–5 jam, biaya = Rp5.000 + (durasi - 1) × Rp2.000
+- Jika durasi lebih dari 5 jam, biaya = Rp13.000 + (durasi - 5) × Rp1.000
+
+### 5.2.4 Perhitungan Denda dan Total Pembayaran
+
+Apabila tiket hilang, pengguna akan dikenakan denda sesuai jenis kendaraan dengan aturan sebagai berikut :
+
+| Jenis Kendaraan | Denda Tiket Hilang |
+|---|---|
+| sepedaMotor | Rp20,000 |
+| Mobil | Rp50,000 |
+
+**Rumus:** Total Pembayaran = Biaya Parkir + Denda
+
