@@ -304,4 +304,61 @@ int cariIndeksByPlat(string plat) const {
         cout << "Total Pembayaran : Rp" << k->getTotalBayar() << "\n";
         cout << "[Berhasil] Transaksi selesai diproses.\n";
     }
+// Menu 6: Tampilkan Rekapitulasi
+    void tampilkanRekapitulasi() const {
+        if (jumlahData == 0) {
+            cout << "[Info] Belum ada data untuk direkapitulasi.\n";
+            return;
+        }
+
+        int jmlMotor = 0, jmlMobil = 0, selesai = 0;
+        double totalBiaya = 0, totalDenda = 0, totalPendapatan = 0;
+        double tertinggi = -1;
+        string platTertinggi = "-";
+
+        for (int i = 0; i < jumlahData; i++) {
+            Kendaraan* k = daftarParkir[i];
+            if (k->getJenis() == "Motor") jmlMotor++;
+            else if (k->getJenis() == "Mobil") jmlMobil++;
+
+            if (k->getStatusTransaksi() == "Selesai") {
+                selesai++;
+                totalBiaya += k->getBiayaParkir();
+                totalDenda += k->getDendaTiket();
+                totalPendapatan += k->getTotalBayar();
+
+                if (k->getTotalBayar() > tertinggi) {
+                    tertinggi = k->getTotalBayar();
+                    platTertinggi = k->getNomorKendaraan();
+                }
+            }
+        }
+
+        cout << "\n================ REKAPITULASI PARKIR KAMPUS ================\n";
+        cout << "Total Kendaraan Tercatat : " << jumlahData << " unit (Kapasitas Maks: " << MAX_KAPASITAS << ")\n";
+        cout << "  - Sepeda Motor         : " << jmlMotor << " unit\n";
+        cout << "  - Mobil                : " << jmlMobil << " unit\n";
+        cout << "Status Transaksi         : " << selesai << " selesai, " << (jumlahData - selesai) << " masih parkir\n";
+        cout << "------------------------------------------------------------\n";
+        cout << "Total Biaya Parkir       : Rp" << fixed << setprecision(0) << totalBiaya << "\n";
+        cout << "Total Denda Tiket Hilang : Rp" << totalDenda << "\n";
+        cout << "TOTAL PENDAPATAN         : Rp" << totalPendapatan << "\n";
+        cout << "Transaksi Tertinggi      : " << platTertinggi
+             << (tertinggi >= 0 ? (" (Rp" + to_string((long long)tertinggi) + ")") : " (Belum ada transaksi selesai)") << "\n";
+        cout << "============================================================\n";
+    }
+
+    // Menu 7: Informasi Aplikasi
+    void tampilkanInfoAplikasi() const {
+        cout << "\n================ INFORMASI APLIKASI ================\n";
+        cout << "Nama Aplikasi : Sistem Pengelolaan Parkir Kampus v2.0-UAS\n";
+        cout << "Mata Kuliah   : Algoritma dan Pengantar Pemrograman (SSI1144)\n";
+        cout << "Studi Kasus   : 01 - Sistem Pengelolaan Parkir Kampus\n";
+        cout << "Ketentuan Tarif & Denda:\n";
+        cout << "  1. Sepeda Motor : Jam ke-1 Rp2.000 | Jam 2-5 +Rp1.000/jam\n";
+        cout << "                    Setelah 5 jam +Rp500/jam | Denda tiket hilang Rp20.000\n";
+        cout << "  2. Mobil        : Jam ke-1 Rp5.000 | Jam 2-5 +Rp2.000/jam\n";
+        cout << "                    Setelah 5 jam +Rp1.000/jam | Denda tiket hilang Rp50.000\n";
+        cout << "====================================================\n";
+    }
 };
