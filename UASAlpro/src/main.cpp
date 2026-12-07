@@ -1,0 +1,109 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include <limits>
+
+using namespace std;
+
+// ==================== PARENT CLASS: KENDARAAN ====================
+class Kendaraan {
+protected:
+    string nomorKendaraan;
+    string jenis;
+    int jamMasuk;
+    int jamKeluar;
+    int durasiParkir;
+    bool tiketHilang;
+    string statusTransaksi;
+    double biayaParkir;
+    double dendaTiket;
+    double totalBayar;
+
+public:
+    Kendaraan(string plat, string jns, int masuk) {
+        nomorKendaraan = plat;
+        jenis = jns;
+        jamMasuk = masuk;
+        jamKeluar = -1;
+        durasiParkir = 0;
+        tiketHilang = false;
+        statusTransaksi = "Masih Parkir";
+        biayaParkir = 0;
+        dendaTiket = 0;
+        totalBayar = 0;
+    }
+
+    virtual ~Kendaraan() {}
+
+    string getNomorKendaraan() const { return nomorKendaraan; }
+    string getJenis() const { return jenis; }
+    int getJamMasuk() const { return jamMasuk; }
+    int getJamKeluar() const { return jamKeluar; }
+    int getDurasiParkir() const { return durasiParkir; }
+    bool isTiketHilang() const { return tiketHilang; }
+    string getStatusTransaksi() const { return statusTransaksi; }
+    double getBiayaParkir() const { return biayaParkir; }
+    double getDendaTiket() const { return dendaTiket; }
+    double getTotalBayar() const { return totalBayar; }
+
+    void setNomorKendaraan(string plat) { nomorKendaraan = plat; }
+    void setJamMasuk(int masuk) { jamMasuk = masuk; hitungUlang(); }
+    void setDataKeluar(int keluar, bool hilang) { jamKeluar = keluar; tiketHilang = hilang; hitungUlang(); }
+    void setTiketHilang(bool hilang) { tiketHilang = hilang; hitungUlang(); }
+
+    virtual double hitungTarifDasar(int durasi) const = 0;
+    virtual double hitungTarifDenda() const = 0;
+
+    void hitungUlang() {
+        if (jamKeluar == -1) {
+            durasiParkir = 0;
+            statusTransaksi = "Masih Parkir";
+            biayaParkir = 0; dendaTiket = 0; totalBayar = 0;
+        } else {
+            int selisih = jamKeluar - jamMasuk;
+            durasiParkir = (selisih == 0) ? 1 : selisih;
+            statusTransaksi = "Selesai";
+            biayaParkir = hitungTarifDasar(durasiParkir);
+            dendaTiket = tiketHilang ? hitungTarifDenda() : 0;
+            totalBayar = biayaParkir + dendaTiket;
+        }
+    }
+};
+
+// ==================== CHILD CLASS 1: SEPEDA MOTOR ====================
+class SepedaMotor : public Kendaraan {
+public:
+    SepedaMotor(string plat, int masuk) : Kendaraan(plat, "Motor", masuk) {}
+    double hitungTarifDasar(int durasi) const override {
+        if (durasi == 1) return 2000;
+        if (durasi <= 5) return 2000 + (durasi - 1) * 1000;
+        return 6000 + (durasi - 5) * 500;
+    }
+    double hitungTarifDenda() const override { return 20000; }
+};
+
+// ==================== CHILD CLASS 2: MOBIL ====================
+class Mobil : public Kendaraan {
+public:
+    Mobil(string plat, int masuk) : Kendaraan(plat, "Mobil", masuk) {}
+    double hitungTarifDasar(int durasi) const override {
+        if (durasi == 1) return 5000;
+        if (durasi <= 5) return 5000 + (durasi - 1) * 2000;
+        return 13000 + (durasi - 5) * 1000;
+    }
+    double hitungTarifDenda() const override { return 50000; }
+};
+
+// ==================== CLASS PENGELOLA: PARKIR MANAGER ====================
+class ParkirManager {
+private:
+    static const int MAX_KAPASITAS = 50;
+    int jumlahData;
+
+public:
+    ParkirManager() {
+        jumlahData = 0;
+    }
+
+    ~ParkirManager() {}
+};
