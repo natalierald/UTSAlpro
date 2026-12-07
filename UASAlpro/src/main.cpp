@@ -361,4 +361,104 @@ int cariIndeksByPlat(string plat) const {
         cout << "                    Setelah 5 jam +Rp1.000/jam | Denda tiket hilang Rp50.000\n";
         cout << "====================================================\n";
     }
+// ==================== PROGRAM UTAMA (8 MENU MINIMUM) ====================
+int main() {
+    ParkirManager manager;
+    int pilihan = 0;
+
+    do {
+        cout << "\n=============================================\n";
+        cout << "   SISTEM PENGELOLAAN PARKIR KAMPUS V2.0\n";
+        cout << "=============================================\n";
+        cout << "1. Tambahkan Data (Kendaraan Masuk)\n";
+        cout << "2. Tampilkan Seluruh Data\n";
+        cout << "3. Cari Data\n";
+        cout << "4. Ubah Data\n";
+        cout << "5. Proses atau Hitung Data (Kendaraan Keluar)\n";
+        cout << "6. Tampilkan Rekapitulasi\n";
+        cout << "7. Informasi Aplikasi\n";
+        cout << "8. Keluar\n";
+        cout << "=============================================\n";
+        cout << "Pilih menu (1-8): ";
+        cin >> pilihan;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "[Gagal] Input menu harus berupa angka 1-8!\n";
+            continue;
+        }
+
+        if (pilihan == 1) {
+            int tipe, jamMasuk;
+            string plat;
+            cout << "Jenis Kendaraan (1. Sepeda Motor / 2. Mobil): ";
+            cin >> tipe;
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[Gagal] Input jenis kendaraan harus angka!\n";
+                continue;
+            }
+            cout << "Nomor Kendaraan (tanpa spasi, cth: N1234AB): ";
+            cin >> plat;
+            cout << "Jam Masuk (0-24): ";
+            cin >> jamMasuk;
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[Gagal] Input jam masuk harus angka!\n";
+                continue;
+            }
+            manager.tambahData(tipe, plat, jamMasuk);
+
+        } else if (pilihan == 2) {
+            manager.tampilkanSemua();
+
+        } else if (pilihan == 3) {
+            string plat;
+            cout << "Masukkan Nomor Kendaraan yang dicari: ";
+            cin >> plat;
+            manager.cariData(plat);
+
+        } else if (pilihan == 4) {
+            string plat;
+            cout << "Masukkan Nomor Kendaraan yang akan diubah: ";
+            cin >> plat;
+            manager.ubahData(plat);
+
+        } else if (pilihan == 5) {
+            string plat;
+            int jamKeluar;
+            char hilangChar;
+            cout << "Masukkan Nomor Kendaraan yang keluar: ";
+            cin >> plat;
+            cout << "Masukkan Jam Keluar (0-24): ";
+            cin >> jamKeluar;
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[Gagal] Input jam keluar harus angka!\n";
+                continue;
+            }
+            cout << "Apakah tiket parkir hilang? (y/n): ";
+            cin >> hilangChar;
+            manager.prosesKeluar(plat, jamKeluar, (hilangChar == 'y' || hilangChar == 'Y'));
+
+        } else if (pilihan == 6) {
+            manager.tampilkanRekapitulasi();
+
+        } else if (pilihan == 7) {
+            manager.tampilkanInfoAplikasi();
+
+        } else if (pilihan == 8) {
+            cout << "Terima kasih telah menggunakan Sistem Pengelolaan Parkir Kampus v2.0.\n";
+        } else {
+            cout << "[Gagal] Pilihan menu tidak tersedia (pilih 1-8).\n";
+        }
+
+    } while (pilihan != 8);
+
+    return 0;
+}
 };
