@@ -115,7 +115,33 @@ public:
         }
     }
 
-    int cariIndeksByPlat(string plat) const {
+    // Menu 1: Tambahkan Data (Kendaraan Masuk)
+    void tambahData(int tipe, string plat, int jamMasuk) {
+        if (jumlahData >= MAX_KAPASITAS) {
+            cout << "[Gagal] Kapasitas parkir penuh (maksimal " << MAX_KAPASITAS << " kendaraan)!\n";
+            return;
+        }
+        if (tipe != 1 && tipe != 2) {
+            cout << "[Gagal] Jenis kendaraan tidak valid!\n";
+            return;
+        }
+        if (jamMasuk < 0 || jamMasuk > 24) {
+            cout << "[Gagal] Jam masuk tidak valid (harus 0 - 24)!\n";
+            return;
+        }
+        if (cariIndeksByPlat(plat) != -1) {
+            cout << "[Gagal] Plat nomor " << plat << " sudah terdaftar di sistem!\n";
+            return;
+        }
+
+        if (tipe == 1) {
+            daftarParkir[jumlahData++] = new SepedaMotor(plat, jamMasuk);
+        } else {
+            daftarParkir[jumlahData++] = new Mobil(plat, jamMasuk);
+        }
+        cout << "[Berhasil] Kendaraan " << plat << " berhasil ditambahkan.\n";
+    }
+int cariIndeksByPlat(string plat) const {
         for (int i = 0; i < jumlahData; i++) {
             if (daftarParkir[i]->getNomorKendaraan() == plat) {
                 return i;
