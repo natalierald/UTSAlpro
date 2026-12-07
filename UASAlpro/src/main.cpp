@@ -98,12 +98,29 @@ public:
 class ParkirManager {
 private:
     static const int MAX_KAPASITAS = 50;
+    Kendaraan* daftarParkir[MAX_KAPASITAS]; // Array of Objects
     int jumlahData;
 
 public:
     ParkirManager() {
         jumlahData = 0;
+        for (int i = 0; i < MAX_KAPASITAS; i++) {
+            daftarParkir[i] = nullptr;
+        }
     }
 
-    ~ParkirManager() {}
+    ~ParkirManager() {
+        for (int i = 0; i < jumlahData; i++) {
+            delete daftarParkir[i];
+        }
+    }
+
+    int cariIndeksByPlat(string plat) const {
+        for (int i = 0; i < jumlahData; i++) {
+            if (daftarParkir[i]->getNomorKendaraan() == plat) {
+                return i;
+            }
+        }
+        return -1;
+    }
 };
