@@ -1,7 +1,5 @@
 # Dokumentasi dan Pernyataan Penggunaan AI
 
-Sesuai dengan kebijakan akademik proyek UAS mata kuliah **Algoritma dan Pengantar Pemrograman (SSI1144)**, berikut adalah dokumentasi transparan mengenai pemanfaatan perangkat kecerdasan buatan (*Artificial Intelligence*) selama proses pengembangan aplikasi **Sistem Pengelolaan Parkir Kampus Versi 2.0**:
-
 ## 1. Nama Alat dan Tujuan Penggunaan
 * **Alat AI yang Digunakan:** Google Gemini
 * **Tujuan Penggunaan:**
