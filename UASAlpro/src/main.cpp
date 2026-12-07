@@ -149,4 +149,38 @@ int cariIndeksByPlat(string plat) const {
         }
         return -1;
     }
+// Menu 2: Tampilkan Seluruh Data
+    void tampilkanSemua() const {
+        if (jumlahData == 0) {
+            cout << "[Info] Data parkir masih kosong.\n";
+            return;
+        }
+
+        cout << "\n========================================================================================================\n";
+        cout << left << setw(4) << "No" << setw(11) << "Plat" << setw(7) << "Jenis"
+             << setw(7) << "Masuk" << setw(8) << "Keluar" << setw(8) << "Durasi"
+             << setw(14) << "Status" << setw(8) << "Tiket"
+             << setw(12) << "Biaya" << setw(11) << "Denda" << setw(12) << "Total" << "\n";
+        cout << "========================================================================================================\n";
+
+        for (int i = 0; i < jumlahData; i++) {
+            Kendaraan* k = daftarParkir[i];
+            string strKeluar = (k->getJamKeluar() == -1) ? "-" : to_string(k->getJamKeluar());
+            string strDurasi = (k->getJamKeluar() == -1) ? "-" : (to_string(k->getDurasiParkir()) + " jam");
+            string strTiket = k->isTiketHilang() ? "Hilang" : "Ada";
+
+            cout << left << setw(4) << (i + 1)
+                 << setw(11) << k->getNomorKendaraan()
+                 << setw(7) << k->getJenis()
+                 << setw(7) << k->getJamMasuk()
+                 << setw(8) << strKeluar
+                 << setw(8) << strDurasi
+                 << setw(14) << k->getStatusTransaksi()
+                 << setw(8) << strTiket
+                 << setw(12) << fixed << setprecision(0) << k->getBiayaParkir()
+                 << setw(11) << k->getDendaTiket()
+                 << setw(12) << k->getTotalBayar() << "\n";
+        }
+        cout << "========================================================================================================\n";
+    }
 };
