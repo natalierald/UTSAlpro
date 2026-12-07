@@ -183,4 +183,30 @@ int cariIndeksByPlat(string plat) const {
         }
         cout << "========================================================================================================\n";
     }
+// Menu 3: Cari Data
+    void cariData(string plat) const {
+        if (jumlahData == 0) {
+            cout << "[Info] Data parkir masih kosong.\n";
+            return;
+        }
+        int idx = cariIndeksByPlat(plat);
+        if (idx == -1) {
+            cout << "[Info] Kendaraan dengan plat '" << plat << "' tidak ditemukan.\n";
+            return;
+        }
+
+        Kendaraan* k = daftarParkir[idx];
+        cout << "\n--- Detail Data Kendaraan ---\n";
+        cout << "Nomor Kendaraan  : " << k->getNomorKendaraan() << "\n";
+        cout << "Jenis Kendaraan  : " << k->getJenis() << "\n";
+        cout << "Jam Masuk        : " << k->getJamMasuk() << ":00\n";
+        cout << "Status Transaksi : " << k->getStatusTransaksi() << "\n";
+        if (k->getJamKeluar() != -1) {
+            cout << "Jam Keluar       : " << k->getJamKeluar() << ":00 (" << k->getDurasiParkir() << " jam)\n";
+            cout << "Status Tiket     : " << (k->isTiketHilang() ? "Hilang" : "Ada") << "\n";
+            cout << "Biaya Parkir     : Rp" << fixed << setprecision(0) << k->getBiayaParkir() << "\n";
+            cout << "Denda Tiket      : Rp" << k->getDendaTiket() << "\n";
+            cout << "Total Pembayaran : Rp" << k->getTotalBayar() << "\n";
+        }
+    }
 };
