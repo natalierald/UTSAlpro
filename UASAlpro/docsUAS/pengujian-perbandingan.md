@@ -1,5 +1,4 @@
 ### 3. File `UASAlpro/docsUAS/pengujian-perbandingan.md`
-Buat file baru bernama `UASAlpro/docsUAS/pengujian-perbandingan.md`, lalu tempelkan teks berikut (tabel pengujian sudah diselaraskan dengan aturan tarif bertingkat Motor & Mobil pada kode final):
 
 ```markdown
 # Perbandingan UTS–UAS & Hasil Pengujian Sistem
