@@ -38,6 +38,36 @@ Sistem dioperasikan melalui perulangan menu utama (`do-while`) yang mencakup 8 a
    * Sistem memvalidasi jam keluar, menghitung biaya parkir dan denda melalui method polimorfik masing-masing *child class*, mengubah status menjadi `"Selesai"`, dan menampilkan struk rincian pembayaran.
 6. **Menu 6 — Tampilkan Rekapitulasi:**
    * Sistem menelusuri seluruh elemen aktif pada array untuk menghitung jumlah unit Sepeda Motor, jumlah unit Mobil, jumlah transaksi selesai/masih parkir, total biaya parkir pokok, total denda, total pendapatan keseluruhan, serta transaksi dengan nilai pembayaran tertinggi.
+
+---
+
+## 3. Tangkapan Layar (*Screenshot*) Demonstrasi Fitur & 8 Menu Utama
+
+Berikut adalah dokumentasi hasil eksekusi program `UASAlpro/src/main.cpp` dengan demonstrasi minimal 10 objek transaksi kendaraan:
+
+### Menu 1 — Tambahkan Data (Kendaraan Masuk)
+![Menu 1 Tambah Data](menu1-tambah-data.pdf)
+
+### Menu 2 — Tampilkan Seluruh Data (10+ Objek Kendaraan)
+![Menu 2 Tampilkan Semua Data](menu2-tampil-semua.png)
+
+### Menu 3 — Cari Data (Pencarian Plat Nomor)
+![Menu 3 Cari Data](menu3-cari-data.png)
+
+### Menu 4 — Ubah Data (Update & Perhitungan Ulang Otomatis)
+![Menu 4 Ubah Data](menu4-ubah-data.png)
+
+### Menu 5 — Proses atau Hitung Data (Kendaraan Keluar)
+![Menu 5 Proses Keluar](menu5-proses-keluar.pdf)
+
+### Menu 6 — Tampilkan Rekapitulasi Pendapatan
+![Menu 6 Rekapitulasi](menu6-rekapitulasi.png)
+
+### Menu 7 — Informasi Aplikasi
+![Menu 7 Informasi Aplikasi](menu7-info-aplikasi.png)
+
+### Menu 8 — Keluar dari Aplikasi
+![Menu 8 Keluar](menu8-keluar.png)
 7. **Menu 7 — Informasi Aplikasi:**
    * Menampilkan informasi identitas aplikasi (`Sistem Pengelolaan Parkir Kampus v2.0-UAS`), mata kuliah, studi kasus, serta ringkasan ketentuan tarif bertingkat dan denda untuk Sepeda Motor dan Mobil.
 8. **Menu 8 — Keluar:**
