@@ -38,6 +38,10 @@ Sistem dioperasikan melalui perulangan menu utama (`do-while`) yang mencakup 8 a
    * Sistem memvalidasi jam keluar, menghitung biaya parkir dan denda melalui method polimorfik masing-masing *child class*, mengubah status menjadi `"Selesai"`, dan menampilkan struk rincian pembayaran.
 6. **Menu 6 — Tampilkan Rekapitulasi:**
    * Sistem menelusuri seluruh elemen aktif pada array untuk menghitung jumlah unit Sepeda Motor, jumlah unit Mobil, jumlah transaksi selesai/masih parkir, total biaya parkir pokok, total denda, total pendapatan keseluruhan, serta transaksi dengan nilai pembayaran tertinggi.
+7. **Menu 7 — Informasi Aplikasi:**
+   * Menampilkan informasi identitas aplikasi (`Sistem Pengelolaan Parkir Kampus v2.0-UAS`), mata kuliah, studi kasus, serta ringkasan ketentuan tarif bertingkat dan denda untuk Sepeda Motor dan Mobil.
+8. **Menu 8 — Keluar:**
+   * Menghentikan perulangan menu utama, membersihkan alokasi memori dinamis (`delete`) melalui *destructor* `ParkirManager`, dan menutup program dengan aman.
 
 ---
 
@@ -68,7 +72,3 @@ Berikut adalah dokumentasi hasil eksekusi program `UASAlpro/src/main.cpp` dengan
 
 ### Menu 8 — Keluar dari Aplikasi
 ![Menu 8 Keluar](menu8-keluar.png)
-7. **Menu 7 — Informasi Aplikasi:**
-   * Menampilkan informasi identitas aplikasi (`Sistem Pengelolaan Parkir Kampus v2.0-UAS`), mata kuliah, studi kasus, serta ringkasan ketentuan tarif bertingkat dan denda untuk Sepeda Motor dan Mobil.
-8. **Menu 8 — Keluar:**
-   * Menghentikan perulangan menu utama, membersihkan alokasi memori dinamis (`delete`) melalui *destructor* `ParkirManager`, dan menutup program dengan aman.
