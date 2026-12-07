@@ -209,4 +209,99 @@ int cariIndeksByPlat(string plat) const {
             cout << "Total Pembayaran : Rp" << k->getTotalBayar() << "\n";
         }
     }
+// Menu 4: Ubah Data
+    void ubahData(string plat) {
+        if (jumlahData == 0) {
+            cout << "[Info] Data parkir masih kosong.\n";
+            return;
+        }
+        int idx = cariIndeksByPlat(plat);
+        if (idx == -1) {
+            cout << "[Gagal] Kendaraan dengan plat '" << plat << "' tidak ditemukan.\n";
+            return;
+        }
+
+        Kendaraan* k = daftarParkir[idx];
+        int pilih;
+        cout << "\nPilih atribut yang diubah untuk " << plat << ":\n";
+        cout << "1. Nomor Kendaraan (Plat)\n";
+        cout << "2. Jam Masuk & Jam Keluar\n";
+        cout << "3. Status Kehilangan Tiket\n";
+        cout << "Pilihan (1-3): ";
+        cin >> pilih;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "[Gagal] Input harus berupa angka!\n";
+            return;
+        }
+
+        if (pilih == 1) {
+            string platBaru;
+            cout << "Masukkan Plat Nomor baru: ";
+            cin >> platBaru;
+            if (platBaru != plat && cariIndeksByPlat(platBaru) != -1) {
+                cout << "[Gagal] Plat nomor baru sudah digunakan kendaraan lain!\n";
+                return;
+            }
+            k->setNomorKendaraan(platBaru);
+            cout << "[Berhasil] Nomor kendaraan diperbarui menjadi " << platBaru << ".\n";
+        } else if (pilih == 2) {
+            int masukBaru, keluarBaru;
+            cout << "Masukkan Jam Masuk baru (0-24): ";
+            cin >> masukBaru;
+            cout << "Masukkan Jam Keluar baru (0-24, atau -1 jika masih parkir): ";
+            cin >> keluarBaru;
+
+            if (cin.fail() || masukBaru < 0 || masukBaru > 24 ||
+                (keluarBaru != -1 && (keluarBaru < masukBaru || keluarBaru > 24))) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[Gagal] Rentang jam tidak valid!\n";
+                return;
+            }
+            k->setJamMasuk(masukBaru);
+            k->setDataKeluar(keluarBaru, k->isTiketHilang());
+            cout << "[Berhasil] Waktu diperbarui. Total bayar otomatis dihitung ulang: Rp"
+                 << fixed << setprecision(0) << k->getTotalBayar() << "\n";
+        } else if (pilih == 3) {
+            char statusBaru;
+            cout << "Apakah tiket hilang? (y/n): ";
+            cin >> statusBaru;
+            k->setTiketHilang(statusBaru == 'y' || statusBaru == 'Y');
+            cout << "[Berhasil] Status tiket diperbarui. Total bayar otomatis dihitung ulang: Rp"
+                 << fixed << setprecision(0) << k->getTotalBayar() << "\n";
+        } else {
+            cout << "[Gagal] Pilihan tidak tersedia.\n";
+        }
+    }
+
+    // Menu 5: Proses atau Hitung Data (Kendaraan Keluar)
+    void prosesKeluar(string plat, int jamKeluar, bool hilang) {
+        if (jumlahData == 0) {
+            cout << "[Info] Data parkir masih kosong.\n";
+            return;
+        }
+        int idx = cariIndeksByPlat(plat);
+        if (idx == -1) {
+            cout << "[Gagal] Kendaraan dengan plat '" << plat << "' tidak ditemukan.\n";
+            return;
+        }
+        if (jamKeluar < daftarParkir[idx]->getJamMasuk() || jamKeluar > 24) {
+            cout << "[Gagal] Jam keluar tidak valid (tidak boleh lebih kecil dari jam masuk)!\n";
+            return;
+        }
+
+        daftarParkir[idx]->setDataKeluar(jamKeluar, hilang);
+        Kendaraan* k = daftarParkir[idx];
+
+        cout << "\n--- Struk Perhitungan Parkir ---\n";
+        cout << "Nomor Kendaraan  : " << k->getNomorKendaraan() << " (" << k->getJenis() << ")\n";
+        cout << "Durasi Parkir    : " << k->getDurasiParkir() << " jam\n";
+        cout << "Biaya Parkir     : Rp" << fixed << setprecision(0) << k->getBiayaParkir() << "\n";
+        cout << "Denda Tiket      : Rp" << k->getDendaTiket() << "\n";
+        cout << "Total Pembayaran : Rp" << k->getTotalBayar() << "\n";
+        cout << "[Berhasil] Transaksi selesai diproses.\n";
+    }
 };
