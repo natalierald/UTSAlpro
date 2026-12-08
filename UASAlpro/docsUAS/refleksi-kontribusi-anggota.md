@@ -1,4 +1,4 @@
-### BAB 8. REFLEKSI KONTRIBUSI ANGGOTA
+# BAB 8. REFLEKSI KONTRIBUSI ANGGOTA
 
 ## 8.1 Peran dan Tanggung Jawab dalam Tim (Anggota 1-Geraldine)
 Pada pengerjaan proyek akhir Sistem Pengelolaan Parkir Kampus Versi 2.0, Anggota 1 bertanggung jawab pada bagian analisis pengembangan sistem dari program UTS ke UAS, perancangan dan penjelasan konsep Object-Oriented Programming (OOP), serta penyusunan dokumentasi proyek, yang mencakup:
