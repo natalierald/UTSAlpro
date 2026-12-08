@@ -1,6 +1,7 @@
 # BAB 7. PERBANDINGAN UTS–UAS & HASIL PENGAJUAN SISTEM
 
 ## 7.1. Perbandingan Pengembangan Sistem (Proyek UTS vs Proyek UAS)
+Pengembangan dari versi Ujian Tengah Semester (v1.0-UTS) menuju Ujian Akhir Semester (v2.0-UAS) mengubah arsitektur program dari pendekatan prosedural berbasis satu siklus proses menjadi aplikasi berorientasi objek (Object-Oriented Programming) yang mampu menyimpan banyak transaksi secara terstruktur di dalam memori. Perbandingan rinci kedua versi disajikan pada tabel berikut:
 
 | No. | Aspek Perbandingan | Proyek UTS (`v1.0-UTS`) | Proyek UAS (`v2.0-UAS`) |
 | :-: | :--- | :--- | :--- |
@@ -13,6 +14,7 @@
 ---
 
 ## 7.2. Tabel 15 Skenario Pengujian Sistem (*Black-Box Testing*)
+Pengujian dilakukan menggunakan metode black-box testing terhadap seluruh fitur utama, logika perhitungan pada kelas turunan (SepedaMotor dan Mobil), kondisi batas array (kosong, penuh, duplikat), serta penanganan masukan tidak valid.
 
 | No. | Fitur / Skenario Pengujian | Data Masukan (Input) | Hasil yang Diharapkan | Hasil Aktual | Status |
 | :-: | :--- | :--- | :--- | :--- | :-: |
