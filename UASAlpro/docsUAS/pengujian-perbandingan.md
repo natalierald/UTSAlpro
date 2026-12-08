@@ -1,6 +1,3 @@
-### 3. File `UASAlpro/docsUAS/pengujian-perbandingan.md`
-
-```markdown
 # Perbandingan UTS–UAS & Hasil Pengujian Sistem
 
 ## 1. Perbandingan Pengembangan Sistem (Proyek UTS vs Proyek UAS)
