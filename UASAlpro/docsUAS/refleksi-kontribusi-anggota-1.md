@@ -9,7 +9,7 @@ Pada pengerjaan proyek akhir Sistem Pengelolaan Parkir Kampus Versi 2.0, Anggota
 4. Menganalisis dan mendokumentasikan penerapan konsep encapsulation melalui penggunaan access modifier private dan public, serta menjelaskan mekanisme perhitungan biaya parkir dan denda berdasarkan jenis kendaraan.
 5. Menyusun dokumentasi laporan pada Bab 2, Bab 3, Bab 5, dan Bab 8, serta berkoordinasi dengan Anggota 2 untuk memastikan kesesuaian antara penjelasan dokumentasi dengan implementasi program.
 
-## 8.2 Pembelajaran Teknis & Tantangan yang Dihadapi (Anggota 2-Geraldine)
+## 8.2 Pembelajaran Teknis & Tantangan yang Dihadapi (Anggota 1-Geraldine)
 1. Pemahaman Konsep OOP: Beradaptasi dari pendekatan prosedural (UTS) ke Object-Oriented Programming (UAS) dengan menerapkan class, object, inheritance (pewarisan), dan encapsulation (perlindungan atribut) untuk merepresentasikan kendaraan.
 2. Analisis Class dan Perhitungan Tarif: Membedakan atribut, method, serta logika perhitungan biaya pada class Kendaraan, SepedaMotor, dan Mobil, termasuk ketelitian dalam aturan pembulatan durasi, tarif per jam, dan denda tiket hilang.
 3. Evaluasi dan Pengembangan Sistem: Menganalisis keterbatasan program UTS sebagai dasar pengembangan fitur baru pada UAS, seperti array of objects, pencarian data, dan perubahan transaksi.
