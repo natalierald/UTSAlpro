@@ -1,6 +1,6 @@
-# Perbandingan UTS–UAS & Hasil Pengujian Sistem
+# BAB 7. PERBANDINGAN UTS–UAS & HASIL PENGAJUAN SISTEM
 
-## 1. Perbandingan Pengembangan Sistem (Proyek UTS vs Proyek UAS)
+## 7.1. Perbandingan Pengembangan Sistem (Proyek UTS vs Proyek UAS)
 
 | No. | Aspek Perbandingan | Proyek UTS (`v1.0-UTS`) | Proyek UAS (`v2.0-UAS`) |
 | :-: | :--- | :--- | :--- |
@@ -12,7 +12,7 @@
 
 ---
 
-## 2. Tabel 15 Skenario Pengujian Sistem (*Black-Box Testing*)
+## 7.2. Tabel 15 Skenario Pengujian Sistem (*Black-Box Testing*)
 
 | No. | Fitur / Skenario Pengujian | Data Masukan (Input) | Hasil yang Diharapkan | Hasil Aktual | Status |
 | :-: | :--- | :--- | :--- | :--- | :-: |
