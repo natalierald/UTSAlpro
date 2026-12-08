@@ -1,4 +1,4 @@
-# 5. PENJELASAN CLASS & PERHITUNGAN, ENCAPSULATION, DAN INHERITANCE
+# BAB 5. PENJELASAN CLASS & PERHITUNGAN, ENCAPSULATION, DAN INHERITANCE
 
 ## 5.1 Rancangan Class
 Pada pengembangan Sistem Pengelolaan Parkir Kampus Versi 2.0, program menggunakan konsep Object-Oriented Programming (OOP) untuk mengorganisasi data dan proses penghitungan biaya parkir. Konsep ini diterapkan dengan membuat class yang merepresentasikan kendaraan berdasarkan jenisnya.
