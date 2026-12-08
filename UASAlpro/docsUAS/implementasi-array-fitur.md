@@ -1,8 +1,8 @@
-# Implementasi ParkirManager, Array of Objects, & Fitur Utama
+# BAB 6. IMPLEMENTASI PARKIRMANAGER, ARRAY OF OBJECTS, & FITUR UTAMA
 
 Pada implementasi menggunakan bahasa C++, penyimpanan koleksi objek menerapkan konsep **Polimorfisme** melalui *array of pointers* bertipe parent class (`Kendaraan* daftarParkir[50]`). Pendekatan ini memungkinkan satu array statis menampung objek `SepedaMotor` maupun `Mobil` sekaligus, serta memanggil method `hitungTarifDasar()` dan `hitungTarifDenda()` milik masing-masing kelas turunan secara dinamis (*virtual function*).
 
-## 1. Struktur Class Pengelola (`ParkirManager`)
+## 6.1. Struktur Class Pengelola (`ParkirManager`)
 
 ```cpp
 class ParkirManager {
