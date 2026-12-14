@@ -50,7 +50,8 @@ Sistem dioperasikan melalui perulangan menu utama (`do-while`) yang mencakup 8 a
 Berikut adalah dokumentasi hasil eksekusi program `UASAlpro/src/main.cpp` dengan demonstrasi minimal 10 objek transaksi kendaraan:
 
 ### Menu 1 — Tambahkan Data (Kendaraan Masuk)
-![Menu 1 Tambah Data](menu1-tambah-data-1.png)(menu1-tambah-data-2.png)
+![Menu 1 Tambah Data](menu1-tambah-data-1.png)
+![Menu 1 Tambah Data](menu1-tambah-data-2.png)
 
 ### Menu 2 — Tampilkan Seluruh Data (10+ Objek Kendaraan)
 ![Menu 2 Tampilkan Semua Data](menu2-tampil-semua.png)
